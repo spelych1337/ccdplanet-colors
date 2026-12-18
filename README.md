@@ -2,43 +2,42 @@
 
 Архив цветов кузова автомобилей с HEX-кодами by **SPELYCH**.
 
-## Быстрый запуск
+## Статус прямо сейчас
 
-В репозитории уже лежит оригинальный архив:
+Полный рабочий HTML уже лежит в репозитории:
 
-**[ccdplanet_colors.zip](./ccdplanet_colors.zip)**
+**→ [index.html.html](./index.html.html)** (это и есть полноценное приложение)
 
-### Вариант 1 — просто открыть локально
-1. Скачай `ccdplanet_colors.zip`
-2. Распакуй
-3. Открой `ccdplanet_colors.html` в браузере
+### Чтобы всё заработало как сайт:
 
-### Вариант 2 — GitHub Pages (чтобы работало как сайт)
-1. Скачай и распакуй `ccdplanet_colors.zip`
-2. Переименуй `ccdplanet_colors.html` → `index.html`
-3. На GitHub: **Add file → Upload files** → залей `index.html` (и при желании csv)
-4. Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)` → Save
+1. Открой файл [index.html.html](https://github.com/spelych1337/ccdplanet-colors/blob/main/index.html.html)
+2. Нажми иконку карандаша (Edit) → вверху измени имя файла на `index.html` → Commit changes
+   *(или удали старый маленький `index.html` и переименуй этот)*
+3. Зайди в **Settings → Pages**
+4. Source: **Deploy from a branch**
+5. Branch: `main` / folder: `/ (root)` → **Save**
 
-Через пару минут сайт будет здесь:
+Через 1–2 минуты сайт откроется здесь:
 **https://spelych1337.github.io/ccdplanet-colors/**
+
+Можно проверить прямо сейчас по raw-ссылке (откроется как страница):
+https://raw.githubusercontent.com/spelych1337/ccdplanet-colors/main/index.html.html
 
 ## Telegram Mini App
 
-1. Создай бота у [@BotFather](https://t.me/BotFather)
-2. `/newapp` или Bot Settings → Configure Menu Button / Web App
-3. Укажи URL сайта (из GitHub Pages выше)
-4. Добавь кнопку в меню бота
+После включения Pages:
+1. Создай бота у @BotFather
+2. Добавь Web App с URL `https://spelych1337.github.io/ccdplanet-colors/`
+3. Поставь кнопку в меню бота
 
-Готово — архив цветов открывается прямо внутри Telegram.
+Готово.
 
-## Что внутри
+## Файлы
 
-- Полностью самодостаточный HTML (все данные встроены)
-- CSV с исходными данными
-- Фильтры по марке/модели, поиск по цвету/названию, копирование HEX одним кликом
+| Файл | Описание |
+|------|----------|
+| `index.html.html` | **Полная рабочая версия** (переименуй в index.html) |
+| `ccdplanet_colors.zip` | Оригинальный архив |
+| `ccdplanet_colors.csv` | Данные |
 
 HEX-коды приблизительные.
-
----
-
-Сделано для удобного использования как Telegram Mini App.
