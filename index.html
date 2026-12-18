@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCDPlanet Auto Color Archive by SPELYCH</title>
+<style>
+:root{--bg:#0b0c10;--card:#15161c;--card2:#1c1d25;--border:#2a2b35;--text:#e8e8ed;--muted:#8b8b9a;--accent:#3b82f6}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;min-height:100vh;padding:20px 16px 50px}
+.container{max-width:860px;margin:0 auto}
+.header{margin-bottom:22px}
+.header h1{font-size:1.55rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:6px}
+.header p{color:var(--muted);font-size:0.9rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 12px;text-align:center}
+.stat-num{font-size:1.45rem;font-weight:700;display:block;margin-bottom:2px}
+.stat-label{font-size:0.75rem;color:var(--muted);line-height:1.3}
+.controls{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:22px}
+.control-group{margin-bottom:16px}
+.control-group:last-child{margin-bottom:0}
+.control-label{display:block;font-size:0.85rem;color:var(--muted);margin-bottom:7px;font-weight:500}
+select,input[type=text]{width:100%;padding:11px 14px;font-size:0.95rem;border:1px solid var(--border);border-radius:10px;background:var(--card2);color:var(--text);outline:none;appearance:none;-webkit-appearance:none}
+select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%238b8b9a' d='M1.41 0L6 4.58 10.59 0 12 1.41 6 7.41 0 1.41z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+select:focus,input:focus{border-color:var(--accent)}
+select:disabled{opacity:.5;cursor:not-allowed}
+.result{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px;display:none}
+.result.visible{display:block}
+.result-title{font-size:1.15rem;font-weight:600;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.color-list{ }
+
+.color-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+.color-card {
+  background: #1a1b22;
+  border: 1px solid #2e2f3a;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s;
+}
+.color-card:hover { transform: translateY(-2px); border-color: #3b82f6; }
+.swatch {
+  height: 90px;
+  position: relative;
+}
+.swatch.mt { /* matte */ }
+.meta { padding: 10px 12px 12px; }
+.color-name { font-size: .85rem; font-weight: 600; margin-bottom: 4px; line-height: 1.25; }
+.color-hex { font-size: .72rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; cursor: pointer; }
+.color-hex:hover { color: var(--accent); }
+.tg{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}.tg span{font-size:.65rem;padding:1px 6px;border-radius:6px;background:var(--card2);border:1px solid var(--border);color:var(--muted)}
+.tg .o{color:#f59e0b}.tg .l{color:#c084fc}.tg .x{color:#ef4444}
+.color-card .swatch.mt::after{display:none}.cname-car{font-size:.7rem;color:var(--muted);margin-bottom:2px}
+.pe{position:absolute;right:6px;bottom:6px;width:24px;height:24px;border-radius:7px;border:2px solid rgba(255,255,255,.85);z-index:1}
+.empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:.95rem}
+.footer{margin-top:28px;text-align:center;color:var(--muted);font-size:.8rem}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:#1e293b;color:#fff;padding:10px 18px;border-radius:10px;font-size:.9rem;opacity:0;transition:all .25s;z-index:100;pointer-events:none}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>CCDPlanet Auto Color Archive</h1>
+    <p>by SPELYCH · цвета кузова с HEX-кодами</p>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="stat-num" id="stat-brands">0</span><span class="stat-label">марок</span></div>
+    <div class="stat"><span class="stat-num" id="stat-models">0</span><span class="stat-label">моделей</span></div>
+    <div class="stat"><span class="stat-num" id="stat-colors">0</span><span class="stat-label">записей<br>о цветах</span></div>
+  </div>
+  <div class="controls">
+    <div class="control-group">
+      <label class="control-label">Марка</label>
+      <select id="brand-select"><option value="">Выберите марку</option></select>
+    </div>
+    <div class="control-group">
+      <label class="control-label">Модель</label>
+      <select id="model-select" disabled><option value="">Сначала выберите марку</option></select>
+    </div>
+    <div class="control-group">
+      <label class="control-label">Поиск по цвету / авто</label>
+      <input type="text" id="color-search" placeholder="Например: белый, #F2F2EF, Giulia, matte...">
+    </div>
+  </div>
+  <div class="result" id="result">
+    <div class="result-title" id="result-title"></div>
+    <div class="color-list" id="color-list"></div>
+  </div>
+  <div class="empty" id="empty-state">Выберите марку и модель или воспользуйтесь поиском</div>
+  <div class="footer">CCDPlanet · данные приблизительные · by SPELYCH</div>
+</div>
+<div class="toast" id="toast">HEX скопирован</div>
+<script>
+/* NOTE: full original script + DATA will be restored from source file */
+console.log('Placeholder — full content being pushed correctly');
+</script>
+</body>
+</html>
